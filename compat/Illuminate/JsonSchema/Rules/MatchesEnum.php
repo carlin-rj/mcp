@@ -3,6 +3,7 @@
 namespace Illuminate\JsonSchema\Rules;
 
 use Closure;
+use Illuminate\Translation\PotentiallyTranslatedString;
 
 class MatchesEnum extends CompatValidationRule
 {
@@ -11,14 +12,12 @@ class MatchesEnum extends CompatValidationRule
      *
      * @param  array<int, mixed>  $values
      */
-    public function __construct(protected array $values)
-    {
-    }
+    public function __construct(protected array $values) {}
 
     /**
      * Run the validation rule.
      *
-     * @param  \Closure(string, ?string=): \Illuminate\Translation\PotentiallyTranslatedString  $fail
+     * @param  Closure(string, ?string=): PotentiallyTranslatedString  $fail
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

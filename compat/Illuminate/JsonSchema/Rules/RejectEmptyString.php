@@ -3,6 +3,7 @@
 namespace Illuminate\JsonSchema\Rules;
 
 use Closure;
+use Illuminate\Translation\PotentiallyTranslatedString;
 
 class RejectEmptyString extends CompatImplicitValidationRule
 {
@@ -18,7 +19,7 @@ class RejectEmptyString extends CompatImplicitValidationRule
     /**
      * Run the validation rule.
      *
-     * @param  \Closure(string, ?string=): \Illuminate\Translation\PotentiallyTranslatedString  $fail
+     * @param  Closure(string, ?string=): PotentiallyTranslatedString  $fail
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

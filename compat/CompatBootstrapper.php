@@ -2,6 +2,7 @@
 
 namespace Laravel\Mcp\Compat;
 
+use ArgumentCountError;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\Jsonable;
 use Illuminate\Http\Client\PendingRequest;
@@ -131,7 +132,7 @@ class CompatBootstrapper
 
                 try {
                     $items = array_map($callback, $array, $keys);
-                } catch (\ArgumentCountError) {
+                } catch (ArgumentCountError) {
                     $items = array_map($callback, $array);
                 }
 

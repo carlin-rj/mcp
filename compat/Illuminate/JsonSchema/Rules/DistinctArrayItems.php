@@ -3,6 +3,7 @@
 namespace Illuminate\JsonSchema\Rules;
 
 use Closure;
+use Illuminate\Translation\PotentiallyTranslatedString;
 
 class DistinctArrayItems extends CompatValidationRule
 {
@@ -11,7 +12,7 @@ class DistinctArrayItems extends CompatValidationRule
      *
      * Laravel's "distinct" rule does not compare array items, so this rule compares them by content.
      *
-     * @param  \Closure(string, ?string=): \Illuminate\Translation\PotentiallyTranslatedString  $fail
+     * @param  Closure(string, ?string=): PotentiallyTranslatedString  $fail
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

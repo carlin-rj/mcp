@@ -8,6 +8,7 @@ use Illuminate\Contracts\Http\Kernel as HttpKernelContract;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Validator;
 use Laravel\Mcp\Client\ClientManager;
 use Laravel\Mcp\Compat\CompatBootstrapper;
 use Laravel\Mcp\Console\Commands\InspectorCommand;
@@ -155,7 +156,7 @@ class McpServiceProvider extends ServiceProvider
 
     protected function registerCompatValidationRules(): void
     {
-        if (method_exists(\Illuminate\Validation\Validator::class, 'validateList')) {
+        if (method_exists(Validator::class, 'validateList')) {
             return;
         }
 
