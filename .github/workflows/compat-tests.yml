@@ -57,6 +57,6 @@ jobs:
           composer config audit.block-insecure false 2>/dev/null || true
           composer config policy.advisories.block false 2>/dev/null || true
           composer config repositories.local '{"type":"path","url":"'"$GITHUB_WORKSPACE"'"}'
-          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "laravel/mcp:*" --no-interaction
+          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "carlin/laravel-mcp:@dev" --no-interaction
       - name: Run Compat Suite
         run: php /tmp/mcp-harness/vendor/bin/phpunit --bootstrap /tmp/mcp-harness/vendor/autoload.php --configuration "$GITHUB_WORKSPACE/phpunit-compat.xml" --do-not-cache-result

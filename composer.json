@@ -1,15 +1,19 @@
 {
-    "name": "laravel/mcp",
-    "description": "Rapidly build MCP servers for your Laravel applications.",
+    "name": "carlin/laravel-mcp",
+    "description": "Laravel MCP SDK with PHP 8.1+ and Laravel 8-13 compatibility (drop-in fork of laravel/mcp).",
     "keywords": [
         "mcp",
-        "laravel"
+        "laravel",
+        "laravel-8",
+        "laravel-9",
+        "laravel-10",
+        "laravel-11"
     ],
-    "homepage": "https://github.com/laravel/mcp",
+    "homepage": "https://github.com/carlin-rj/mcp",
     "license": "MIT",
     "support": {
-        "issues": "https://github.com/laravel/mcp/issues",
-        "source": "https://github.com/laravel/mcp"
+        "issues": "https://github.com/carlin-rj/mcp/issues",
+        "source": "https://github.com/carlin-rj/mcp"
     },
     "authors": [
         {
@@ -43,6 +47,9 @@
         "phpstan/phpstan": "^2.1.27",
         "rector/rector": "^2.2.4"
     },
+    "replace": {
+        "laravel/mcp": "self.version"
+    },
     "autoload": {
         "psr-4": {
             "Laravel\\Mcp\\": "src/",
@@ -60,6 +67,9 @@
         }
     },
     "extra": {
+        "branch-alias": {
+            "dev-compat/laravel-8-11": "1.x-dev"
+        },
         "laravel": {
             "providers": [
                 "Laravel\\Mcp\\Server\\McpServiceProvider"

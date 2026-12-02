@@ -4,15 +4,27 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/laravel/mcp/actions/workflows/tests.yml"><img src="https://github.com/laravel/mcp/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
-<a href="https://packagist.org/packages/laravel/mcp"><img src="https://img.shields.io/packagist/dt/laravel/mcp" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/mcp"><img src="https://img.shields.io/packagist/v/laravel/mcp" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/mcp"><img src="https://img.shields.io/packagist/l/laravel/mcp" alt="License"></a>
+<a href="https://github.com/carlin-rj/mcp/actions/workflows/compat-tests.yml"><img src="https://github.com/carlin-rj/mcp/actions/workflows/compat-tests.yml/badge.svg?branch=compat%2Flaravel-8-11" alt="Compat Tests"></a>
+<a href="https://packagist.org/packages/carlin/laravel-mcp"><img src="https://img.shields.io/packagist/dt/carlin/laravel-mcp" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/carlin/laravel-mcp"><img src="https://img.shields.io/packagist/v/carlin/laravel-mcp" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/carlin/laravel-mcp"><img src="https://img.shields.io/packagist/l/carlin/laravel-mcp" alt="License"></a>
 </p>
 
 ## Introduction
 
+`carlin/laravel-mcp` is a drop-in compatibility fork of [`laravel/mcp`](https://github.com/laravel/mcp) supporting **PHP 8.1+** and **Laravel 8.77+, 9.x, 10.x, 11.x, 12.x, and 13.x**, while keeping identical `Laravel\Mcp\*` namespaces and declaring `"replace": { "laravel/mcp": "self.version" }`.
+
 Laravel MCP allows you to rapidly build MCP servers for your Laravel applications. MCP servers allow AI clients to interact with your Laravel application through the [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro).
+
+## Laravel 8–13 Compatibility & Installation
+
+```bash
+composer require carlin/laravel-mcp
+```
+
+- Preserves the exact `Laravel\Mcp\*` namespaces, service provider, and Artisan commands so upgrading back to official `laravel/mcp` on Laravel 12/13 requires zero code changes.
+- Pairs cleanly with [`carlin/laravel-ai`](https://github.com/carlin-rj/ai) (`composer require carlin/laravel-ai`).
+- See [COMPAT.md](COMPAT.md) for full compatibility matrix and polyfill details.
 
 ## Official Documentation
 

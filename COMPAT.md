@@ -1,23 +1,19 @@
-# Laravel 8–11 & PHP 8.1+ Compatibility Fork (`carlin-rj/mcp`)
+# Laravel 8–13 & PHP 8.1+ Compatibility Fork (`carlin/laravel-mcp`)
 
-This branch (`compat/laravel-8-11`) adapts `laravel/mcp` (`v1.3.x`) to support **PHP 8.1+** and **Laravel 8.77+, 9.x, 10.x, 11.x**, while remaining compatible with **Laravel 12.x–13.x**.
+This branch (`compat/laravel-8-11`) adapts `laravel/mcp` (`v1.3.x`) as **`carlin/laravel-mcp`** to support **PHP 8.1+** and **Laravel 8.77+, 9.x, 10.x, 11.x**, while remaining compatible with **Laravel 12.x–13.x**.
 
-It pairs directly with [`carlin-rj/ai`](https://github.com/carlin-rj/ai/tree/compat/laravel-8-11) (`compat/laravel-8-11`) and also works standalone without `laravel/ai`.
+It declares `"replace": { "laravel/mcp": "self.version" }` and keeps the exact `Laravel\Mcp\*` namespaces so applications can switch back to official `laravel/mcp` on Laravel 12/13 with zero code changes. It pairs directly with [`carlin/laravel-ai`](https://github.com/carlin-rj/ai) and also works standalone.
 
-## Installation via Composer VCS
+## Installation via Packagist
 
-```json
-{
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/carlin-rj/mcp.git"
-        }
-    ],
-    "require": {
-        "laravel/mcp": "dev-compat/laravel-8-11"
-    }
-}
+```bash
+composer require carlin/laravel-mcp
+```
+
+When upgrading your application to Laravel 12/13 later, switch back to the official package with zero code changes:
+
+```bash
+composer remove carlin/laravel-mcp && composer require laravel/mcp:^1.3
 ```
 
 ## Compatibility Layer Summary
