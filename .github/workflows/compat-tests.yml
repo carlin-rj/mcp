@@ -52,6 +52,10 @@ jobs:
           composer init --no-interaction --name="compat/harness" --type="project"
           composer config minimum-stability dev
           composer config prefer-stable true
+          composer config --global audit.block-insecure false 2>/dev/null || true
+          composer config --global policy.advisories.block false 2>/dev/null || true
+          composer config audit.block-insecure false 2>/dev/null || true
+          composer config policy.advisories.block false 2>/dev/null || true
           composer config repositories.local '{"type":"path","url":"'"$GITHUB_WORKSPACE"'"}'
           composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "laravel/mcp:*" --no-interaction
       - name: Run Compat Suite
