@@ -43,11 +43,14 @@ class CallTool implements Errable, Method
             ->tools()
             ->first(
                 fn ($tool): bool => $tool->name() === $request->params['name'],
-                fn (): never => throw new JsonRpcException(
-                    "Tool [{$request->params['name']}] not found.",
-                    -32602,
-                    $request->id,
-                ));
+                function () use ($request): never {
+                    throw new JsonRpcException(
+                        "Tool [{$request->params['name']}] not found.",
+                        -32602,
+                        $request->id,
+                    );
+                },
+            );
 
         if ($context->headers instanceof HeaderBag) {
             $this->validateMirroredHeaders($tool, $request, $context->headers);

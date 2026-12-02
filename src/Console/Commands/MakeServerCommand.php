@@ -18,6 +18,16 @@ class MakeServerCommand extends GeneratorCommand
     /**
      * @var string
      */
+    protected $name = 'make:mcp-server';
+
+    /**
+     * @var string
+     */
+    protected $description = 'Create a new MCP server class';
+
+    /**
+     * @var string
+     */
     protected $type = 'Server';
 
     protected function getStub(): string

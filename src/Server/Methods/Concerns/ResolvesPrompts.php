@@ -18,7 +18,9 @@ trait ResolvesPrompts
 
         return $context->prompts()->first(
             fn ($prompt): bool => $prompt->name() === $name,
-            fn (): never => throw new InvalidArgumentException("Prompt [{$name}] not found.")
+            function () use ($name): never {
+                throw new InvalidArgumentException("Prompt [{$name}] not found.");
+            }
         );
     }
 }

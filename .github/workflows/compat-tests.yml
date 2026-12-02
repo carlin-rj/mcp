@@ -1,0 +1,58 @@
+name: Laravel 8-11 & PHP 8.1+ Compatibility Tests
+
+on:
+  push:
+    branches:
+      - compat/laravel-8-11
+  pull_request:
+    branches:
+      - compat/laravel-8-11
+
+jobs:
+  lint-php81:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+      - run: php tools/lint-php81.php
+
+  compat-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '8.1'
+            laravel: '8.*'
+            testbench: '6.*'
+          - php: '8.1'
+            laravel: '9.*'
+            testbench: '7.*'
+          - php: '8.1'
+            laravel: '10.*'
+            testbench: '8.*'
+          - php: '8.2'
+            laravel: '11.*'
+            testbench: '9.*'
+          - php: '8.3'
+            laravel: '12.*'
+            testbench: '10.*'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, json, pdo_sqlite
+      - name: Install matrix dependencies
+        run: |
+          mkdir -p /tmp/mcp-harness
+          cd /tmp/mcp-harness
+          composer init --no-interaction --name="compat/harness" --type="project"
+          composer config minimum-stability dev
+          composer config prefer-stable true
+          composer config repositories.local '{"type":"path","url":"'"$GITHUB_WORKSPACE"'"}'
+          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "laravel/mcp:*" --no-interaction
+      - name: Run Compat Suite
+        run: php /tmp/mcp-harness/vendor/bin/phpunit --bootstrap /tmp/mcp-harness/vendor/autoload.php --configuration "$GITHUB_WORKSPACE/phpunit-compat.xml" --do-not-cache-result

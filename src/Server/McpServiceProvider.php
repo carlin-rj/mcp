@@ -9,6 +9,7 @@ use Illuminate\Foundation\Http\Kernel as HttpKernel;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Mcp\Client\ClientManager;
+use Laravel\Mcp\Compat\CompatBootstrapper;
 use Laravel\Mcp\Console\Commands\InspectorCommand;
 use Laravel\Mcp\Console\Commands\MakeAppResourceCommand;
 use Laravel\Mcp\Console\Commands\MakePromptCommand;
@@ -36,6 +37,9 @@ class McpServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        CompatBootstrapper::boot();
+
+        $this->registerCompatValidationRules();
         $this->registerMcpScope();
         $this->registerGlobalMiddleware();
         $this->registerRoutes();
@@ -146,6 +150,21 @@ class McpServiceProvider extends ServiceProvider
     {
         $this->app->booted(function (): void {
             Registrar::ensureMcpScope();
+        });
+    }
+
+    protected function registerCompatValidationRules(): void
+    {
+        if (method_exists(\Illuminate\Validation\Validator::class, 'validateList')) {
+            return;
+        }
+
+        $this->callAfterResolving('validator', static function ($validator): void {
+            $validator->extend(
+                'list',
+                static fn (string $attribute, mixed $value): bool => is_array($value) && array_is_list($value),
+                'The :attribute field must be a list.',
+            );
         });
     }
 }

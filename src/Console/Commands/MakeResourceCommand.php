@@ -17,6 +17,16 @@ class MakeResourceCommand extends GeneratorCommand
     /**
      * @var string
      */
+    protected $name = 'make:mcp-resource';
+
+    /**
+     * @var string
+     */
+    protected $description = 'Create a new MCP resource class';
+
+    /**
+     * @var string
+     */
     protected $type = 'Resource';
 
     protected function getStub(): string

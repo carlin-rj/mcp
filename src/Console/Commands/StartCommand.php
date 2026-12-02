@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Laravel\Mcp\Console\Commands;
 
 use Illuminate\Console\Command;
+use Laravel\Mcp\Compat\Console\InteractsWithCompatOutput;
 use Laravel\Mcp\Server\Registrar;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputArgument;
@@ -15,6 +16,18 @@ use Symfony\Component\Console\Input\InputArgument;
 )]
 class StartCommand extends Command
 {
+    use InteractsWithCompatOutput;
+
+    /**
+     * @var string
+     */
+    protected $name = 'mcp:start';
+
+    /**
+     * @var string
+     */
+    protected $description = 'Start the MCP Server for a given handle';
+
     public function handle(Registrar $registrar): int
     {
         $handle = $this->argument('handle');
@@ -24,7 +37,7 @@ class StartCommand extends Command
         $server = $registrar->getLocalServer($handle);
 
         if ($server === null) {
-            $this->components->error("MCP Server with name [{$handle}] not found. Did you register it using [Mcp::local()]?");
+            $this->compatError("MCP Server with name [{$handle}] not found. Did you register it using [Mcp::local()]?");
 
             return static::FAILURE;
         }

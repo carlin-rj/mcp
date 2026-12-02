@@ -10,6 +10,7 @@ use Illuminate\Routing\Exceptions\UrlGenerationException;
 use Illuminate\Routing\Route;
 use Illuminate\Routing\UrlGenerator;
 use Illuminate\Support\Arr;
+use Laravel\Mcp\Compat\Console\InteractsWithCompatOutput;
 use Laravel\Mcp\Server\Registrar;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputArgument;
@@ -23,24 +24,36 @@ use Symfony\Component\Process\Process;
 )]
 class InspectorCommand extends Command
 {
+    use InteractsWithCompatOutput;
+
+    /**
+     * @var string
+     */
+    protected $name = 'mcp:inspector';
+
+    /**
+     * @var string
+     */
+    protected $description = 'Open the MCP Inspector tool to debug and test MCP Servers';
+
     public function handle(Registrar $registrar): int
     {
         $handle = $this->argument('handle');
 
         if (! is_string($handle)) {
-            $this->components->error('Please pass a valid MCP server handle');
+            $this->compatError('Please pass a valid MCP server handle');
 
             return static::FAILURE;
         }
 
-        $this->components->info("Starting the MCP Inspector for server [{$handle}]");
+        $this->compatInfo("Starting the MCP Inspector for server [{$handle}]");
 
         $localServer = $registrar->getLocalServer($handle);
         $route = $registrar->getWebServer($handle);
 
         $servers = $registrar->servers();
         if ($servers === []) {
-            $this->components->error('No MCP servers found. Please run `php artisan make:mcp-server [name]`');
+            $this->compatError('No MCP servers found. Please run `php artisan make:mcp-server [name]`');
 
             return static::FAILURE;
         }
@@ -57,7 +70,7 @@ class InspectorCommand extends Command
 
         if (is_null($localServer) && is_null($route)) {
             $availableServers = Arr::map(array_keys($servers), fn ($server): string => "[{$server}]");
-            $this->components->error('MCP Server with name ['.$handle.'] not found. Available servers: '.Arr::join($availableServers, ', '));
+            $this->compatError('MCP Server with name ['.$handle.'] not found. Available servers: '.Arr::join($availableServers, ', '));
 
             return static::FAILURE;
         }
@@ -94,7 +107,7 @@ class InspectorCommand extends Command
             try {
                 $serverUrl = $this->serverUrl($route);
             } catch (UrlGenerationException) {
-                $this->components->error('Every route parameter needs a value to inspect this server');
+                $this->compatError('Every route parameter needs a value to inspect this server');
 
                 return static::FAILURE;
             }
@@ -120,7 +133,7 @@ class InspectorCommand extends Command
         $configPath = tempnam(sys_get_temp_dir(), 'mcp-inspector-');
 
         if ($configPath === false) {
-            $this->components->error('Unable to write the MCP Inspector configuration file.');
+            $this->compatError('Unable to write the MCP Inspector configuration file.');
 
             return static::FAILURE;
         }
@@ -153,7 +166,7 @@ class InspectorCommand extends Command
                 echo $buffer;
             });
         } catch (Exception $exception) {
-            $this->components->error('Failed to start MCP Inspector: '.$exception->getMessage());
+            $this->compatError('Failed to start MCP Inspector: '.$exception->getMessage());
 
             return static::FAILURE;
         }
@@ -187,7 +200,7 @@ class InspectorCommand extends Command
         $parameters = [];
 
         foreach ($route->parameterNames() as $parameter) {
-            $value = trim((string) $this->components->ask("What is the value for the [{$parameter}] route parameter?"));
+            $value = trim((string) $this->compatAsk("What is the value for the [{$parameter}] route parameter?"));
 
             if ($value !== '') {
                 $parameters[$parameter] = $value;

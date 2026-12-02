@@ -6,6 +6,7 @@ namespace Laravel\Mcp\Console\Commands;
 
 use Illuminate\Console\GeneratorCommand;
 use Illuminate\Support\Str;
+use Laravel\Mcp\Compat\Console\InteractsWithCompatOutput;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputOption;
 
@@ -15,6 +16,18 @@ use Symfony\Component\Console\Input\InputOption;
 )]
 class MakeSkillCommand extends GeneratorCommand
 {
+    use InteractsWithCompatOutput;
+
+    /**
+     * @var string
+     */
+    protected $name = 'make:mcp-skill';
+
+    /**
+     * @var string
+     */
+    protected $description = 'Create a new MCP skill class and SKILL.md file';
+
     /**
      * @var string
      */
@@ -23,7 +36,7 @@ class MakeSkillCommand extends GeneratorCommand
     public function handle(): ?bool
     {
         if (strlen($this->skillName()) > 64) {
-            $this->fail("The skill name [{$this->skillName()}] must not be longer than 64 characters.");
+            $this->compatFail("The skill name [{$this->skillName()}] must not be longer than 64 characters.");
         }
 
         $result = parent::handle();
@@ -43,7 +56,7 @@ class MakeSkillCommand extends GeneratorCommand
         $path = resource_path("skills/{$name}/SKILL.md");
 
         if ($this->files->exists($path) && ! $this->option('force')) {
-            $this->components->warn("Skill file [{$path}] already exists.");
+            $this->compatWarn("Skill file [{$path}] already exists.");
 
             return;
         }
@@ -55,7 +68,7 @@ class MakeSkillCommand extends GeneratorCommand
             $this->files->get($this->resolveStub('mcp-skill.md.stub')),
         ));
 
-        $this->components->info("Skill file [{$path}] created successfully.");
+        $this->compatInfo("Skill file [{$path}] created successfully.");
     }
 
     protected function getStub(): string

@@ -6,6 +6,7 @@ namespace Laravel\Mcp\Console\Commands;
 
 use Illuminate\Console\GeneratorCommand;
 use Illuminate\Support\Str;
+use Laravel\Mcp\Compat\Console\InteractsWithCompatOutput;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputOption;
 
@@ -15,6 +16,18 @@ use Symfony\Component\Console\Input\InputOption;
 )]
 class MakeAppResourceCommand extends GeneratorCommand
 {
+    use InteractsWithCompatOutput;
+
+    /**
+     * @var string
+     */
+    protected $name = 'make:mcp-app-resource';
+
+    /**
+     * @var string
+     */
+    protected $description = 'Create a new MCP app resource class and linked view';
+
     /**
      * @var string
      */
@@ -60,7 +73,7 @@ class MakeAppResourceCommand extends GeneratorCommand
         $viewPath = $this->getViewPath();
 
         if ($this->files->exists($viewPath) && ! $this->option('force')) {
-            $this->components->warn("View [{$viewPath}] already exists.");
+            $this->compatWarn("View [{$viewPath}] already exists.");
 
             return;
         }
@@ -69,7 +82,7 @@ class MakeAppResourceCommand extends GeneratorCommand
 
         $this->files->put($viewPath, $this->files->get($this->getViewStub()));
 
-        $this->components->info("View [{$viewPath}] created successfully.");
+        $this->compatInfo("View [{$viewPath}] created successfully.");
     }
 
     protected function getViewStub(): string

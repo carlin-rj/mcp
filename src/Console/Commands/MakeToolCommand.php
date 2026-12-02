@@ -19,6 +19,16 @@ class MakeToolCommand extends GeneratorCommand
     /**
      * @var string
      */
+    protected $name = 'make:mcp-tool';
+
+    /**
+     * @var string
+     */
+    protected $description = 'Create a new MCP tool class';
+
+    /**
+     * @var string
+     */
     protected $type = 'Tool';
 
     protected function getStub(): string

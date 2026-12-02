@@ -390,14 +390,22 @@ class AuthServerDiscovery
             return $this->isPublicAddress((string) inet_ntop(substr($packed, 12)));
         }
 
-        if (filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE | FILTER_FLAG_GLOBAL_RANGE) === false) {
+        $flags = FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE | (defined('FILTER_FLAG_GLOBAL_RANGE') ? constant('FILTER_FLAG_GLOBAL_RANGE') : 0);
+
+        if (filter_var($address, FILTER_VALIDATE_IP, $flags) === false) {
             return false;
         }
 
         if (strlen($packed) === 4) {
             $long = (int) ip2long($address);
 
-            return ($long & 0xFFC00000) !== 0x64400000 && ($long & 0xF0000000) !== 0xE0000000;
+            return ($long & 0xFFC00000) !== 0x64400000
+                && ($long & 0xF0000000) !== 0xE0000000
+                && ($long & 0xFFFFFF00) !== 0xC0000000
+                && ($long & 0xFFFFFF00) !== 0xC0000200
+                && ($long & 0xFFFE0000) !== 0xC6120000
+                && ($long & 0xFFFFFF00) !== 0xC6336400
+                && ($long & 0xFFFFFF00) !== 0xCB007100;
         }
 
         return ! Str::startsWith(bin2hex($packed), self::NON_PUBLIC_IPV6_PREFIXES);

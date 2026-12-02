@@ -17,6 +17,16 @@ class MakePromptCommand extends GeneratorCommand
     /**
      * @var string
      */
+    protected $name = 'make:mcp-prompt';
+
+    /**
+     * @var string
+     */
+    protected $description = 'Create a new MCP prompt class';
+
+    /**
+     * @var string
+     */
     protected $type = 'Prompt';
 
     protected function getStub(): string
